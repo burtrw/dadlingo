@@ -1,0 +1,8 @@
+node_modules
+.wrangler
+.dev.vars
+
+# Private family config: real kids, family lines, email address and domains
+wrangler.jsonc
+public/family.js
+CLAUDE.local.md

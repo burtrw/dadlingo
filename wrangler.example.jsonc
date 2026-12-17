@@ -1,0 +1,32 @@
+// Copy to wrangler.jsonc (git-ignored) and fill in your own values. See README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dadlingo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Serve the game on your own subdomain. Or drop "routes" and set "workers_dev": true to use a workers.dev URL.
+  "routes": [{ "pattern": "dadlingo.example.com/*", "zone_name": "example.com" }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/dad", "/dad/*"]
+  },
+  // Create with: npx wrangler d1 create dadlingo  (then paste the id here)
+  "d1_databases": [
+    { "binding": "DB", "database_name": "dadlingo", "database_id": "<your-d1-database-id>", "migrations_dir": "migrations" }
+  ],
+  // Lesson emails use Cloudflare Email Routing. MAIL_FROM must be on a domain with Email Routing on;
+  // MAIL_TO must be a verified destination address. Remove send_email to turn the emails off.
+  "send_email": [{ "name": "MAIL", "destination_address": "you@example.com" }],
+  "vars": {
+    // One entry per kid: URL path -> display name. Must match the kids in public/family.js.
+    "KIDS": { "sam": "Sam", "riley": "Riley" },
+    "MAIL_FROM": "dadlingo@example.com",
+    "MAIL_TO": "you@example.com",
+    "SITE": "https://dadlingo.example.com"
+  },
+  "observability": { "enabled": true }
+}
