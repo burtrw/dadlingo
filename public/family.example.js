@@ -3,7 +3,8 @@
      topics: what they see. Set hidden:true to retire a topic they've mastered.
      themes: one per unit, in order. c and c2 are the theme colors; icon is a name from IC in index.html;
        win holds the cheers for a right answer; lines are word problems with {n} and {d} placeholders.
-   family: more word-problem lines. About one problem in four uses one of these instead of the unit's theme. */
+   family: more word-problem lines. About one problem in four uses one of these instead of the unit's theme.
+   pet: the mascot pup's name. */
 window.DADLINGO={
 kids:{
   sam:{name:'Sam',topics:[{id:'fractions',hidden:false}],themes:[
@@ -30,5 +31,7 @@ kids:{
      lines:['We ate {n} of the {d} slices.','{n} of the {d} slices have pepperoni.','{n} of the {d} pizzas were delivered on time.']}]}
 },
 family:['Grandma read {n} of the {d} chapters in her book.','Grandpa planted {n} of the {d} seeds in the garden.',
-  'The dog found {n} of the {d} tennis balls in the yard.','Our cousin colored {n} of the {d} pages in her coloring book.']
+  'The dog found {n} of the {d} tennis balls in the yard.','Our cousin colored {n} of the {d} pages in her coloring book.'],
+/* The mascot's name, used where he's named (like "Pet Biscuit" for screen readers). */
+pet:'Biscuit'
 };
